@@ -1,0 +1,457 @@
+/* ==========================================================================
+   VARIABLES Y CONFIGURACIÓN BASE
+   ========================================================================== */
+:root {
+  --primary: #8b5cf6;
+  --primary-dark: #6d28d9;
+  --bg-deep: #020617;
+  --bg-card: rgba(30, 41, 59, 0.4);
+  --text-main: #f1f5f9;
+  --text-dim: #94a3b8;
+  --header-h: 75px;
+}
+
+/* Corrección: Un solo asterisco para el reset */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  padding-top: var(--header-h);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   HEADER Y NAVEGACIÓN
+   ========================================================================== */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: var(--header-h);
+  background: rgba(2, 6, 23, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+/* ==========================================================================
+   ÁREA DEL LOGO (Ícono + Nombre + Eslogan)
+   ========================================================================== */
+.logo {
+  display: flex;
+  align-items: center; /* Centra el ícono con los textos */
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo img {
+  height: 40px; /* Tamaño del ícono */
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px; /* Suaviza los bordes si decides dejar tu imagen actual con fondo */
+}
+
+/* Contenedor de los textos */
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Título principal (JV DevSolutions) */
+.logo-text h1 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.5px;
+  line-height: 1; /* Quita espacios extra abajo */
+}
+
+.logo-text h1 span {
+  color: var(--primary);
+}
+
+/* Subtítulo (Desarrollo de Software) */
+.logo-slogan {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase; /* Lo pone en mayúsculas para un look más tech */
+  letter-spacing: 1.5px; /* Separa las letras para darle elegancia */
+  font-weight: 600;
+  margin-top: 3px;
+}
+.nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.nav a:hover { color: var(--primary); }
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: white;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero { 
+  min-height: 80vh; 
+  display: flex; 
+  align-items: center; 
+  position: relative;
+  background: radial-gradient(circle at 50% -20%, rgba(139, 92, 246, 0.2), transparent);
+}
+
+.hero-content { text-align: center; width: 100%; }
+
+.badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid var(--primary);
+  border-radius: 100px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero h2 {
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero h2 span {
+  background: linear-gradient(to right, #fff, var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-stats { 
+  display: flex; 
+  gap: 40px; 
+  justify-content: center; 
+  margin: 30px 0; 
+  color: var(--text-dim); 
+}
+
+.hero-stats strong { 
+  color: white; 
+  display: block; 
+  font-size: 22px; 
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   BOTONES
+   ========================================================================== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  padding: 12px 26px;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.3s;
+  border: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 12px 26px;
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.btn-outline:hover { background: rgba(255, 255, 255, 0.05); }
+
+/* ==========================================================================
+   SECCIONES Y GRIDS (Look Halltec)
+   ========================================================================== */
+section { padding: 100px 0; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-header { text-align: center; margin-bottom: 60px; }
+
+/* Grid Unificado para Servicios y Resultados */
+.grid-services, .grid-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.glass-card, .result-item {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 50px 35px;
+  border-radius: 24px;
+  backdrop-filter: blur(10px);
+  transition: 0.4s ease;
+  text-align: center;
+}
+
+.glass-card:hover, .result-item:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary);
+  background: rgba(139, 92, 246, 0.05);
+}
+
+/* Iconos Lucide */
+.glass-card i, .result-item i {
+  font-size: 40px;
+  color: var(--primary);
+  margin-bottom: 20px;
+  display: block;
+  width: 40px;
+  margin: 0 auto 20px;
+}
+
+/* ==========================================================================
+   PROCESO DE TRABAJO (Pasos Horizontales)
+   ========================================================================== */
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+}
+
+.step { text-align: center; position: relative; }
+
+.step span {
+  font-size: 80px;
+  font-weight: 800;
+  color: var(--primary);
+  opacity: 0.1; /* Efecto de fondo sutil */
+  display: block;
+  line-height: 1;
+  margin-bottom: -40px;
+}
+
+.step h3 {
+  position: relative;
+  z-index: 2;
+  font-size: 22px;
+}
+
+/* ==========================================================================
+   FORMULARIO Y CONTACTO
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.glass-form {
+  background: var(--bg-card);
+  padding: 40px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.glass-form input, .glass-form textarea {
+  width: 100%;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: white;
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 992px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    width: 100%;
+    background: var(--bg-deep);
+    padding: 30px;
+    border-bottom: 1px solid var(--primary);
+  }
+
+  .nav.active { display: block; }
+  .nav ul { flex-direction: column; align-items: center; gap: 20px; }
+  .menu-toggle { display: block; }
+  .hide-mobile { display: none; }
+}
+
+/* ANIMACIONES */
+.fade-in { animation: fadeInUp 1s ease-out forwards; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* FOOTER */
+.footer {
+  padding: 40px 0;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #25d366;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+  z-index: 1000;
+  text-decoration: none;
+  font-size: 24px;
+}
+
+/* ==========================================================================
+   PREGUNTAS FRECUENTES (FAQ Acordeón)
+   ========================================================================== */
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.faq-item {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 20px 25px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: inherit;
+}
+
+.faq-question i {
+  color: var(--primary);
+  transition: transform 0.3s ease;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  padding: 0 25px;
+  color: var(--text-dim);
+}
+
+.faq-answer p {
+  padding-bottom: 20px;
+}
+
+/* Estado Activo del Acordeón */
+.faq-item.active {
+  border-color: var(--primary);
+  background: rgba(139, 92, 246, 0.05);
+}
+
+.faq-item.active .faq-question i {
+  transform: rotate(180deg);
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px; /* Suficiente espacio para el texto */
+}
+
+/* ==========================================================================
+   MEJORA DE ANIMACIÓN: Brillo en las Tarjetas (Servicios y Resultados)
+   ========================================================================== */
+.glass-card:hover, .result-item:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary);
+  background: rgba(139, 92, 246, 0.05);
+  /* Añadimos este brillo estilo Neón/Cristal */
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15);
+}
